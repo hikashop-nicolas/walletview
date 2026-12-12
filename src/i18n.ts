@@ -1,5 +1,19 @@
 // Self-contained strings so the library is complete on its own. The locale comes from the
 // browser's preferred languages (base language, first match), English as the fallback.
+import nl from "./locales/nl";
+import sv from "./locales/sv";
+import nb from "./locales/nb";
+import da from "./locales/da";
+import uk from "./locales/uk";
+import cs from "./locales/cs";
+import sk from "./locales/sk";
+import bg from "./locales/bg";
+import sr from "./locales/sr";
+import hr from "./locales/hr";
+import he from "./locales/he";
+import ar from "./locales/ar";
+import fa from "./locales/fa";
+import zhTW from "./locales/zh-TW";
 
 export type Dict = Record<string, string>;
 
@@ -603,7 +617,7 @@ const tr: Dict = {
   pkChanged: "Değişen: {files}",
 };
 
-const LOCALES: Record<string, Dict> = { en, fr, de, es, pt, ru, zh, ja, it, pl, ko, tr };
+const LOCALES: Record<string, Dict> = { en, fr, de, es, pt, ru, zh, ja, it, pl, ko, tr, nl, sv, nb, da, uk, cs, sk, bg, sr, hr, he, ar, fa, "zh-TW": zhTW };
 
 let forced: string | null = null;
 
@@ -620,7 +634,7 @@ export function preferredLanguages(): string[] {
 
 function baseLocale(): string {
   for (const l of preferredLanguages()) {
-    const base = l.toLowerCase().split("-")[0]!;
+    const base = localeOf(l);
     if (LOCALES[base]) return base;
   }
   return "en";
@@ -633,4 +647,13 @@ export function translator(overrides?: Dict): (key: string, vars?: Record<string
     if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, String(v));
     return s;
   };
+}
+
+/** Dictionary code for a language tag: zh-TW/HK/MO/Hant is Traditional Chinese, no/nn Bokmål, iw Hebrew. */
+function localeOf(tag: string): string {
+  const parts = tag.toLowerCase().split("-");
+  const base = parts[0]!;
+  if (base === "zh" && parts.some((p) => p === "tw" || p === "hk" || p === "mo" || p === "hant")) return "zh-TW";
+  if (base === "no" || base === "nn") return "nb";
+  return base === "iw" ? "he" : base;
 }
