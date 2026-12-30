@@ -34,7 +34,8 @@ handle.destroy();
 
 Options: `languages` (the pass translation to prefer, default the browser's) and `i18n`
 (overrides for the viewer's own strings). The viewer ships English, French, German, Spanish,
-Portuguese, Russian, Chinese, Japanese, Italian, Polish, Korean, Turkish, Dutch, Swedish, Norwegian Bokmål, Danish, Ukrainian, Czech, Slovak, Bulgarian, Serbian, Croatian, Hungarian, Hebrew, Arabic, Persian and Traditional Chinese.
+Portuguese, Russian, Chinese, Japanese, Italian, Polish, Korean, Turkish, Dutch, Swedish, Norwegian Bokmål, Danish, Ukrainian, Czech, Slovak, Bulgarian, Serbian, Croatian, Hungarian, Romanian, Greek, Finnish, Vietnamese, Indonesian, Hebrew, Arabic, Persian and Traditional Chinese;
+each language loads on demand, so `await initLocale()` (the browser's language) or `await setLocale(code)` before creating a view; until then the texts are English.
 
 Theme it with the `--wv-canvas`, `--wv-text`, `--wv-muted`, `--wv-surface` and `--wv-border`
 CSS variables on any ancestor. The card itself keeps the colours the pass asks for.

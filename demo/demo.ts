@@ -1,5 +1,7 @@
-import { createWalletView, type WalletViewHandle } from "../src/index";
+import { initLocale, createWalletView, type WalletViewHandle } from "../src/index";
 import { eventTicketJson, healthCardFile, makeBundle, makeHealthCardJws, makePkpass } from "../fixtures/make-pass";
+
+await initLocale();
 
 const viewerEl = document.getElementById("viewer")!;
 let handle: WalletViewHandle | null = null;

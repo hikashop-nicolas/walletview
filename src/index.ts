@@ -81,6 +81,6 @@ export { readPkpass, looksLikeZip } from "./pkpass";
 export { readWallet } from "./read";
 export { readBoardingPass, looksLikeBcbp } from "./boardingpass";
 export { readHealthCard, looksLikeHealthCard } from "./healthcard";
-export { setLocale, type Dict } from "./i18n";
+export { initLocale, setLocale, type Dict } from "./i18n";
 export { verifyHealthCard, verifyPkpass } from "./verify";
 export type { Card, CardField, CardBarcode, CardStyle, VerifyOutcome } from "./model";
