@@ -10,6 +10,7 @@ import sk from "./locales/sk";
 import bg from "./locales/bg";
 import sr from "./locales/sr";
 import hr from "./locales/hr";
+import hu from "./locales/hu";
 import he from "./locales/he";
 import ar from "./locales/ar";
 import fa from "./locales/fa";
@@ -617,7 +618,7 @@ const tr: Dict = {
   pkChanged: "Değişen: {files}",
 };
 
-const LOCALES: Record<string, Dict> = { en, fr, de, es, pt, ru, zh, ja, it, pl, ko, tr, nl, sv, nb, da, uk, cs, sk, bg, sr, hr, he, ar, fa, "zh-TW": zhTW };
+const LOCALES: Record<string, Dict> = { en, fr, de, es, pt, ru, zh, ja, it, pl, ko, tr, nl, sv, nb, da, uk, cs, sk, bg, sr, hr, hu, he, ar, fa, "zh-TW": zhTW };
 
 let forced: string | null = null;
 
