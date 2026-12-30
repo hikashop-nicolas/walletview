@@ -1,19 +1,21 @@
 import { initLocale, createWalletView, type WalletViewHandle } from "../src/index";
 import { eventTicketJson, healthCardFile, makeBundle, makeHealthCardJws, makePkpass } from "../fixtures/make-pass";
 
-await initLocale();
+// Files can be picked while the language still loads, so opening waits for it, not the page.
+const language = initLocale();
 
 const viewerEl = document.getElementById("viewer")!;
 let handle: WalletViewHandle | null = null;
 
-function show(bytes: Uint8Array, filename: string): void {
+async function show(bytes: Uint8Array, filename: string): Promise<void> {
+  await language;
   handle?.destroy();
   viewerEl.textContent = "";
   handle = createWalletView(viewerEl, { bytes, filename });
 }
 
 async function open(file: File): Promise<void> {
-  show(new Uint8Array(await file.arrayBuffer()), file.name);
+  await show(new Uint8Array(await file.arrayBuffer()), file.name);
 }
 
 document.getElementById("file")!.addEventListener("change", (e) => {
